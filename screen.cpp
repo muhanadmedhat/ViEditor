@@ -57,3 +57,12 @@ void setColor(int color)
     std::cout << std::flush;
 #endif
 }
+
+// --- Helper: Convert linear buffer index to screen (x, y) and position cursor ---
+void gotoxyFromLinearIndex(int index, int terminalWidth)
+{
+    // Calculate visual row and column based on terminal width
+    int row = index / terminalWidth;
+    int col = index % terminalWidth;
+    gotoxy(col, row);
+}

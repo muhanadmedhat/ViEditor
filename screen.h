@@ -17,5 +17,6 @@ void showCursor(bool visible);
 void clearScreen();
 void gotoxy(int x, int y);
 void setColor(int color);
+void gotoxyFromLinearIndex(int index, int terminalWidth = 80);
 
 #endif // SCREEN_H

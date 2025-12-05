@@ -33,7 +33,7 @@ void insertCharacter(char c, char* document, int &currPos, int &currLength, int 
     clearScreen();
     gotoxy(0, 0);
     std::cout << document;
-    gotoxy(currPos, 0); // Move cursor to the current position
+    gotoxyFromLinearIndex(currPos, 80); // Move cursor to the current position (accounts for line wrapping)
 
 }
 
@@ -49,7 +49,7 @@ void deleteCharacter( char* document, int &currPos, int &currLength, int maxSize
     clearScreen();
     gotoxy(0, 0);
     std::cout << document;
-    gotoxy(currPos, 0);
+    gotoxyFromLinearIndex(currPos, 80); // Move cursor to the current position (accounts for line wrapping)
 }
 
 void saveToFile(string name, char* document){
@@ -88,7 +88,7 @@ void newEditorDocument(int size)
     while(isEditing){
     gotoxy(0, 0);
     std::cout << document;
-    gotoxy(currPos, 0);
+    gotoxyFromLinearIndex(currPos, 80); // Position cursor accounting for line wrapping
     int key =readKey();
     if (key == 27)
 {
@@ -141,9 +141,9 @@ void newEditorDocument(int size)
     }
 }else{
             if(key == KEY_BACKSPACE || key == KEY_DELETE){
-                if(currPos == 0){  
+                if(currLength == 0 || currPos ==0){ //  nothing to delete
                     gotoxy(10,10);
-                    std::cout << "There are no elements!";
+                    std::cout << "Can't delete";
                 }else{  //  delete when position is NOT 0
                      currPos--;  // Move cursor back first
                      deleteCharacter(document, currPos, currLength, size);
@@ -282,18 +282,6 @@ void showMainMenu()
                 gotoxy(10, 5);
                 int size = 0;
                 showCursor(true);
-                /*while(size <= 0) {
-                    clearScreen();
-                    gotoxy(10, 5);
-                    cout << "Enter the size of the new document (must be > 0): ";
-                    cin >> size;
-                    
-                    if(cin.fail()) {
-                        cin.clear();              // Clear the error flag
-                        cin.ignore(10000, '\n');  // Discard invalid input from buffer
-                        size = 0;                 // Set size to invalid value to continue loop
-                    }
-                }*/
                bool validInput = false;
                while(!validInput) {
                 gotoxy(10, 9);
@@ -318,7 +306,9 @@ void showMainMenu()
                         break;
                     }
                 }
-
+                if(input[0] == '0'){
+                    validInput = false;
+                }
                 if(validInput) {
                     size = stoi(input);
                     if(size <= 0) {
